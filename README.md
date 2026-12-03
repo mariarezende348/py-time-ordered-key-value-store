@@ -42,3 +42,10 @@ ticks are allowed and are ordered by insertion sequence, so `range(7, 7)`
 returns entries in the order they were written even when the clock is frozen.
 
 The clock must return an `int`; floats and bools raise `TypeError`.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
